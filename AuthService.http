@@ -1,0 +1,31 @@
+@JWTAuthentication_HostAddress = http://localhost:5000
+@JWTToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiQWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbiIsImV4cCI6MTc2NzM3NjkxMSwiaXNzIjoiQXV0aFNlcnZpY2UtU1RTIiwiYXVkIjoiYXV0aC1hcGkifQ.Yl603LaP7os-dP6Uomt3kcnanWq6pFNTUwFOMv6IYag
+
+# Get all users
+GET {{JWTAuthentication_HostAddress}}/users
+Accept: application/json
+Authorization: Bearer {{JWTToken}}
+
+###
+
+# Add a new user
+POST {{JWTAuthentication_HostAddress}}/users
+Content-Type: application/json
+
+{
+  "username": "Admin",
+  "password": "Password"
+}
+
+###
+
+# Get JWT token
+POST {{JWTAuthentication_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "Admin",
+  "password": "Password"
+}
+
+###
